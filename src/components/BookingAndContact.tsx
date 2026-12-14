@@ -4,6 +4,7 @@ import {
   Calendar,
   CheckCircle2,
   ExternalLink,
+  Facebook,
   Instagram,
   Mail,
   MapPin,
@@ -645,6 +646,18 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
                   >
                     <Instagram className="w-4 h-4 text-[#FFD500]" />
                     <span>{STUDIO_INFO.instagramHandle}</span>
+                  </a>
+
+                  <a
+                    href={STUDIO_INFO.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sm:col-span-2 min-h-[46px] inline-flex items-center justify-center gap-2.5 px-5 py-3 border border-[#242424] text-[#C8CDD3] text-xs font-medium tracking-[0.18em] uppercase hover:border-[#ED101B] hover:text-white transition-colors whitespace-nowrap"
+                  >
+                    <Facebook className="w-4 h-4 text-[#ED101B]" />
+                    <span>
+                      FACEBOOK · {STUDIO_INFO.facebookName.toUpperCase()} ({STUDIO_INFO.facebookFollowers.toUpperCase()})
+                    </span>
                   </a>
                 </div>
               </div>

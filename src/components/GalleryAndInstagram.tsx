@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Expand,
+  Facebook,
   Film,
   Instagram,
   Play,
@@ -309,6 +310,63 @@ export function GalleryAndInstagram() {
                 </div>
               </a>
             ))}
+          </div>
+
+          {/* Facebook Page Showcase — Deep Jandhu (Barnala) */}
+          <div className="mt-10 bg-[#030303] border border-[#242424] p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-center gap-6">
+              <div className="shrink-0 w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#FFD500] bg-[#030303] overflow-hidden p-1">
+                <img
+                  src={STUDIO_INFO.logoSrc}
+                  alt="Deep Jandhu — Deep Rubbing PB19 Facebook Profile"
+                  className="w-full h-full object-contain rounded-full"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tracking-[0.22em] uppercase">
+                  <span className="inline-flex items-center gap-1.5 text-[#FFD500] font-semibold">
+                    <Facebook className="w-3.5 h-3.5 text-[#ED101B]" />
+                    <span>OFFICIAL FACEBOOK PAGE</span>
+                  </span>
+                  <span aria-hidden="true" className="text-[#242424]">
+                    ·
+                  </span>
+                  <span className="text-[#C8CDD3] tabular-nums">{STUDIO_INFO.facebookFollowers}</span>
+                  <span aria-hidden="true" className="text-[#242424]">
+                    ·
+                  </span>
+                  <span className="text-[#C8CDD3]">BARNALA</span>
+                </div>
+
+                <h3 className="font-garamond text-2xl sm:text-4xl font-semibold text-white">
+                  {STUDIO_INFO.facebookName}{' '}
+                  <span className="italic font-normal text-[#FFD500]">
+                    · Deep Rubbing PB19
+                  </span>
+                </h3>
+
+                <p className="text-sm text-[#C8CDD3]/90 leading-relaxed">
+                  {STUDIO_INFO.facebookBio}
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-end gap-3">
+              <a
+                href={STUDIO_INFO.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-3 px-7 py-4 bg-white text-[#030303] text-xs font-semibold tracking-[0.2em] uppercase hover:bg-[#FFD500] transition-colors whitespace-nowrap"
+              >
+                <Facebook className="w-4 h-4 text-[#ED101B]" />
+                <span>FOLLOW ON FACEBOOK</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <span className="text-[11px] tracking-[0.16em] uppercase text-[#C8CDD3]/70 lg:text-right">
+                Reels · Photos · Studio Updates
+              </span>
+            </div>
           </div>
         </div>
       </section>

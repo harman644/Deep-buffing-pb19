@@ -1,4 +1,4 @@
-import { Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { STUDIO_INFO } from '../data/studioContent';
 import type { PageView } from './HeroSection';
 
@@ -105,6 +105,16 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               <Instagram className="w-4 h-4 text-[#FFD500] shrink-0" />
               <span>{STUDIO_INFO.instagramHandle}</span>
+            </a>
+
+            <a
+              href={STUDIO_INFO.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 text-sm text-[#C8CDD3] hover:text-[#FFD500] transition-colors"
+            >
+              <Facebook className="w-4 h-4 text-[#ED101B] shrink-0" />
+              <span>Facebook · {STUDIO_INFO.facebookName}</span>
             </a>
           </div>
         </div>
