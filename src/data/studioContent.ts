@@ -21,8 +21,7 @@ export const STUDIO_INFO = {
   facebookFollowers: '18K Followers',
   facebookBio:
     'Ceramic Coating · Graphene Coating · Deep Cleaning · Detailing · Denting & Painting',
-  // Replace with your direct facebook.com/profile-slug URL anytime
-  facebookUrl: 'https://www.facebook.com/search/top?q=Deep%20Jandhu%20Barnala',
+  facebookUrl: 'https://www.facebook.com/share/1FFB1inYSV/?mibextid=wwXIfr',
   addressLine1: 'Near Trident Factory,',
   addressLine2: 'Raikot Road,',
   addressLine3: 'Barnala, Punjab, India.',
