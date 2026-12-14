@@ -1,0 +1,6 @@
+{
+  "name": "Deep Rubbing PB19 — Detailing Studio Barnala",
+  "description": "Luxury automotive detailing studio in Barnala, Punjab. Specializing in PPF, Ceramic & Graphene Coating, paint correction, and studio vehicle care.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
