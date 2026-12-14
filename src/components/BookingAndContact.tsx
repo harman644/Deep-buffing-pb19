@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   Calendar,
+  CheckCircle2,
   ExternalLink,
   Instagram,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
@@ -14,6 +16,11 @@ import {
   STUDIO_INFO,
   buildWhatsAppUrl,
 } from '../data/studioContent';
+import {
+  buildBookingMailtoUrl,
+  dispatchBookingEmail,
+  type EmailDispatchResult,
+} from '../utils/bookingDispatch';
 
 interface BookingAndContactProps {
   preselectedService: string;
@@ -69,8 +76,12 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
   });
 
   const [bookingErrors, setBookingErrors] = useState<BookingErrors>({});
-  const [preparedBookingUrl, setPreparedBookingUrl] = useState<string | null>(null);
-  const bookingLaunchRef = useRef<HTMLAnchorElement | null>(null);
+  const [isSendingBooking, setIsSendingBooking] = useState(false);
+  const [preparedBooking, setPreparedBooking] = useState<{
+    waUrl: string;
+    mailtoUrl: string;
+    emailResult: EmailDispatchResult;
+  } | null>(null);
 
   const [contact, setContact] = useState<ContactFormState>({
     name: '',
@@ -78,8 +89,12 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
     message: '',
   });
   const [contactErrors, setContactErrors] = useState<ContactErrors>({});
-  const [preparedContactUrl, setPreparedContactUrl] = useState<string | null>(null);
-  const contactLaunchRef = useRef<HTMLAnchorElement | null>(null);
+  const [isSendingContact, setIsSendingContact] = useState(false);
+  const [preparedContact, setPreparedContact] = useState<{
+    waUrl: string;
+    mailtoUrl: string;
+    emailResult: EmailDispatchResult;
+  } | null>(null);
 
   useEffect(() => {
     if (preselectedService) {
@@ -110,19 +125,36 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
     return errors;
   };
 
-  const handleBookingSubmit = (e: FormEvent) => {
+  const handleBookingSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const errors = validateBooking();
     setBookingErrors(errors);
 
     if (Object.keys(errors).length > 0) {
-      setPreparedBookingUrl(null);
+      setPreparedBooking(null);
       return;
     }
 
-    const formattedText = [
+    setIsSendingBooking(true);
+
+    const subject = `New Booking: ${booking.service} — ${booking.vehicleBrand.trim()} ${booking.vehicleModel.trim()} (${booking.customerName.trim()})`;
+    const plainBody = [
+      `Deep Rubbing PB19 — Appointment Booking`,
+      ``,
+      `Customer Name: ${booking.customerName.trim()}`,
+      `Mobile Number: ${booking.mobileNumber.trim()}`,
+      `Vehicle Brand: ${booking.vehicleBrand.trim()}`,
+      `Vehicle Model: ${booking.vehicleModel.trim()}`,
+      `Selected Service: ${booking.service}`,
+      `Preferred Date: ${booking.preferredDate}`,
+      booking.message.trim() ? `Notes: ${booking.message.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const waText = [
       `Hello *Deep Rubbing PB19 — Detailing Studio*,`,
-      `I would like to enquire for an appointment:`,
+      `I would like to book an appointment:`,
       ``,
       `*Customer Name:* ${booking.customerName.trim()}`,
       `*Mobile Number:* ${booking.mobileNumber.trim()}`,
@@ -134,12 +166,22 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
       .filter(Boolean)
       .join('\n');
 
-    const waUrl = buildWhatsAppUrl(formattedText);
-    setPreparedBookingUrl(waUrl);
+    const emailResult = await dispatchBookingEmail(subject, {
+      'Customer Name': booking.customerName.trim(),
+      'Mobile Number': booking.mobileNumber.trim(),
+      'Vehicle Brand': booking.vehicleBrand.trim(),
+      'Vehicle Model': booking.vehicleModel.trim(),
+      'Selected Service': booking.service,
+      'Preferred Date': booking.preferredDate,
+      'Additional Message': booking.message.trim() || 'None',
+    });
 
-    setTimeout(() => {
-      bookingLaunchRef.current?.click();
-    }, 0);
+    setPreparedBooking({
+      waUrl: buildWhatsAppUrl(waText),
+      mailtoUrl: buildBookingMailtoUrl(subject, plainBody),
+      emailResult,
+    });
+    setIsSendingBooking(false);
   };
 
   const validateContact = (): ContactErrors => {
@@ -156,41 +198,58 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
     return errors;
   };
 
-  const handleContactSubmit = (e: FormEvent) => {
+  const handleContactSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const errors = validateContact();
     setContactErrors(errors);
 
     if (Object.keys(errors).length > 0) {
-      setPreparedContactUrl(null);
+      setPreparedContact(null);
       return;
     }
 
-    const formattedText = [
+    setIsSendingContact(true);
+
+    const subject = `Studio Enquiry from ${contact.name.trim()} (${contact.mobile.trim()})`;
+    const plainBody = [
+      `Deep Rubbing PB19 — Quick Enquiry`,
+      ``,
+      `Name: ${contact.name.trim()}`,
+      `Mobile: ${contact.mobile.trim()}`,
+      `Enquiry: ${contact.message.trim()}`,
+    ].join('\n');
+
+    const waText = [
       `Hello *Deep Rubbing PB19*,`,
       `*Name:* ${contact.name.trim()}`,
       `*Mobile:* ${contact.mobile.trim()}`,
       `*Enquiry:* ${contact.message.trim()}`,
     ].join('\n');
 
-    const waUrl = buildWhatsAppUrl(formattedText);
-    setPreparedContactUrl(waUrl);
+    const emailResult = await dispatchBookingEmail(subject, {
+      Name: contact.name.trim(),
+      'Mobile Number': contact.mobile.trim(),
+      Enquiry: contact.message.trim(),
+    });
 
-    setTimeout(() => {
-      contactLaunchRef.current?.click();
-    }, 0);
+    setPreparedContact({
+      waUrl: buildWhatsAppUrl(waText),
+      mailtoUrl: buildBookingMailtoUrl(subject, plainBody),
+      emailResult,
+    });
+    setIsSendingContact(false);
   };
 
   return (
     <>
-      {/* 13. ONLINE APPOINTMENT BOOKING (WHATSAPP ENQUIRY) */}
+      {/* 13. ONLINE APPOINTMENT BOOKING (EMAIL + WHATSAPP) */}
       <section id="booking" className="relative bg-[#030303] py-24 sm:py-32 border-t border-[#242424]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Editorial Booking Intro */}
             <div className="lg:col-span-5">
               <p className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ED101B] mb-4">
-                STUDIO APPOINTMENT ENQUIRY
+                STUDIO APPOINTMENT BOOKING
               </p>
               <h2 className="font-garamond text-3xl sm:text-5xl font-semibold text-white uppercase leading-[1.08]">
                 BOOK YOUR{' '}
@@ -198,28 +257,44 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
               </h2>
 
               <p className="mt-6 text-[15px] text-[#C8CDD3] leading-relaxed">
-                Reserve dedicated bay time for your vehicle at Deep Rubbing PB19, Barnala. Submit
-                your vehicle details below to send your appointment enquiry directly to our studio
-                via WhatsApp.
+                Reserve dedicated bay time for your vehicle at Deep Rubbing PB19, Barnala. Every
+                booking submission is sent directly to our studio email{' '}
+                <span className="text-white font-medium">{STUDIO_INFO.bookingEmail}</span> and
+                prepared for instant WhatsApp confirmation.
               </p>
 
               <div className="mt-10 pt-8 border-t border-[#242424] space-y-5">
                 <div className="flex items-start gap-4">
-                  <Calendar className="w-5 h-5 text-[#FFD500] mt-0.5 shrink-0" strokeWidth={1.5} />
+                  <Mail className="w-5 h-5 text-[#FFD500] mt-0.5 shrink-0" strokeWidth={1.5} />
                   <div>
                     <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-white">
-                      DIRECT WHATSAPP SCHEDULING
+                      DIRECT STUDIO BOOKING MAIL
+                    </h3>
+                    <a
+                      href={STUDIO_INFO.emailHref}
+                      className="inline-block mt-1 text-sm text-[#C8CDD3] hover:text-[#FFD500] transition-colors break-all"
+                    >
+                      {STUDIO_INFO.bookingEmail}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <Calendar className="w-5 h-5 text-[#ED101B] mt-0.5 shrink-0" strokeWidth={1.5} />
+                  <div>
+                    <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-white">
+                      INSTANT WHATSAPP DISPATCH
                     </h3>
                     <p className="text-sm text-[#C8CDD3]/80 mt-1 leading-relaxed">
-                      Your details are formatted cleanly into a WhatsApp message to{' '}
+                      Send your vehicle details straight to{' '}
                       <span className="text-white tabular-nums">{STUDIO_INFO.phoneDisplay}</span>{' '}
-                      so our studio team can confirm bay availability.
+                      to confirm bay availability.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <Phone className="w-5 h-5 text-[#ED101B] mt-0.5 shrink-0" strokeWidth={1.5} />
+                  <Phone className="w-5 h-5 text-[#FFD500] mt-0.5 shrink-0" strokeWidth={1.5} />
                   <div>
                     <h3 className="text-xs font-semibold tracking-[0.18em] uppercase text-white">
                       PREFER TO SPEAK DIRECTLY?
@@ -441,47 +516,49 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
 
                 <button
                   type="submit"
-                  className="w-full min-h-[52px] inline-flex items-center justify-center gap-3 px-7 py-4 bg-[#ED101B] text-white text-xs font-semibold tracking-[0.22em] uppercase hover:bg-[#c90d16] transition-colors cursor-pointer"
+                  disabled={isSendingBooking}
+                  className="w-full min-h-[52px] inline-flex items-center justify-center gap-3 px-7 py-4 bg-[#ED101B] text-white text-xs font-semibold tracking-[0.22em] uppercase hover:bg-[#c90d16] disabled:opacity-60 transition-colors cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>BOOK YOUR APPOINTMENT</span>
+                  <Send className="w-4 h-4" />
+                  <span>
+                    {isSendingBooking ? 'SENDING BOOKING...' : 'BOOK YOUR APPOINTMENT'}
+                  </span>
                 </button>
 
-                {/* Hidden anchor triggered synchronously on valid form submit */}
-                <a
-                  ref={bookingLaunchRef}
-                  href={preparedBookingUrl ?? '#booking'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden"
-                  aria-hidden="true"
-                >
-                  Send via WhatsApp
-                </a>
+                {preparedBooking && (
+                  <div className="p-5 bg-[#030303] border border-[#FFD500]/50 space-y-4">
+                    <div className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#FFD500] mt-0.5 shrink-0" />
+                      <div>
+                        <p className="text-xs tracking-[0.18em] uppercase text-[#FFD500] font-semibold">
+                          BOOKING PREPARED FOR {STUDIO_INFO.bookingEmail.toUpperCase()}
+                        </p>
+                        <p className="text-sm text-[#C8CDD3] mt-1">
+                          {preparedBooking.emailResult.message}
+                        </p>
+                      </div>
+                    </div>
 
-                {preparedBookingUrl && (
-                  <div className="p-5 bg-[#030303] border border-[#FFD500]/50 space-y-3">
-                    <p className="text-xs tracking-[0.18em] uppercase text-[#FFD500] font-semibold">
-                      WHATSAPP ENQUIRY READY
-                    </p>
-                    <p className="text-sm text-[#C8CDD3]">
-                      Your appointment details for{' '}
-                      <span className="text-white font-medium">
-                        {booking.vehicleBrand} {booking.vehicleModel} ({booking.service})
-                      </span>{' '}
-                      are prepared. If WhatsApp did not open automatically, click below to send your
-                      enquiry directly to Deep Rubbing PB19.
-                    </p>
-                    <a
-                      href={preparedBookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 bg-[#FFD500] text-[#030303] text-xs font-semibold tracking-[0.18em] uppercase hover:bg-white transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>OPEN WHATSAPP TO SEND</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={preparedBooking.mailtoUrl}
+                        className="inline-flex items-center gap-2 px-5 py-3 bg-[#FFD500] text-[#030303] text-xs font-semibold tracking-[0.18em] uppercase hover:bg-white transition-colors"
+                      >
+                        <Mail className="w-4 h-4" />
+                        <span>SEND VIA EMAIL APP</span>
+                      </a>
+
+                      <a
+                        href={preparedBooking.waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-3 border border-[#ED101B] text-white text-xs font-semibold tracking-[0.18em] uppercase hover:bg-[#ED101B] transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        <span>SEND VIA WHATSAPP</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
                 )}
               </form>
@@ -517,6 +594,15 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
                   <p className="mt-3 flex items-start gap-3 text-[15px] text-[#C8CDD3] leading-relaxed">
                     <MapPin className="w-5 h-5 text-[#FFD500] mt-0.5 shrink-0" strokeWidth={1.5} />
                     <span>{STUDIO_INFO.fullAddress}</span>
+                  </p>
+                  <p className="mt-2.5 flex items-center gap-3 text-sm text-[#C8CDD3]">
+                    <Mail className="w-4 h-4 text-[#ED101B] shrink-0" strokeWidth={1.5} />
+                    <a
+                      href={STUDIO_INFO.emailHref}
+                      className="hover:text-[#FFD500] transition-colors break-all"
+                    >
+                      {STUDIO_INFO.bookingEmail}
+                    </a>
                   </p>
                 </div>
 
@@ -569,7 +655,7 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
                   QUICK ENQUIRY
                 </h3>
                 <p className="text-xs tracking-[0.16em] uppercase text-[#C8CDD3]/75 mb-6">
-                  DIRECT MESSAGE TO OUR BARNALA STUDIO VIA WHATSAPP
+                  SENT TO {STUDIO_INFO.bookingEmail.toUpperCase()} &amp; WHATSAPP
                 </p>
 
                 <form onSubmit={handleContactSubmit} noValidate className="space-y-4">
@@ -653,37 +739,37 @@ export function BookingAndContact({ preselectedService }: BookingAndContactProps
 
                   <button
                     type="submit"
-                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-white text-[#030303] text-xs font-semibold tracking-[0.2em] uppercase hover:bg-[#FFD500] transition-colors cursor-pointer"
+                    disabled={isSendingContact}
+                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-white text-[#030303] text-xs font-semibold tracking-[0.2em] uppercase hover:bg-[#FFD500] disabled:opacity-60 transition-colors cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>SEND ENQUIRY ON WHATSAPP</span>
+                    <span>{isSendingContact ? 'SENDING...' : 'SEND ENQUIRY'}</span>
                   </button>
 
-                  <a
-                    ref={contactLaunchRef}
-                    href={preparedContactUrl ?? '#contact'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hidden"
-                    aria-hidden="true"
-                  >
-                    Send Contact Enquiry
-                  </a>
-
-                  {preparedContactUrl && (
-                    <div className="p-4 bg-[#101010] border border-[#FFD500]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <span className="text-xs text-[#C8CDD3]">
-                        Enquiry message ready for WhatsApp.
-                      </span>
-                      <a
-                        href={preparedContactUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase text-[#FFD500] hover:text-white whitespace-nowrap"
-                      >
-                        <span>OPEN WHATSAPP</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
+                  {preparedContact && (
+                    <div className="p-4 bg-[#101010] border border-[#FFD500]/50 space-y-3">
+                      <p className="text-xs text-[#C8CDD3]">
+                        {preparedContact.emailResult.message}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-4">
+                        <a
+                          href={preparedContact.mailtoUrl}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#FFD500] hover:text-white whitespace-nowrap"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>EMAIL APP</span>
+                        </a>
+                        <a
+                          href={preparedContact.waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.16em] uppercase text-white hover:text-[#ED101B] whitespace-nowrap"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5 text-[#ED101B]" />
+                          <span>OPEN WHATSAPP</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
                     </div>
                   )}
                 </form>

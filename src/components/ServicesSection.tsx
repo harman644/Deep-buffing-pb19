@@ -17,28 +17,60 @@ import {
 } from '../data/studioContent';
 import { StudioImage, TechnicalDetailingVisual } from './StudioMedia';
 
+import type { PageView } from './HeroSection';
+
 interface ServicesSectionProps {
   onSelectService: (serviceValue: string) => void;
+  onNavigate: (page: PageView, sectionId?: string) => void;
 }
 
 const WHY_ICONS = [CarFront, Sparkles, Shield, Gauge, Layers, Eye];
 
-export function ServicesSection({ onSelectService }: ServicesSectionProps) {
+export function ServicesSection({ onSelectService, onNavigate }: ServicesSectionProps) {
   return (
     <>
       {/* 07. ALL PROFESSIONAL SERVICES */}
       <section id="services" className="relative bg-[#030303] py-24 sm:py-32 border-t border-[#242424]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-16">
-            <p className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ED101B] mb-4">
-              COMPLETE STUDIO PORTFOLIO
-            </p>
-            <h2 className="font-garamond text-3xl sm:text-5xl lg:text-6xl font-semibold text-white uppercase leading-[1.06]">
-              COMPLETE AUTOMOTIVE CARE.
-              <br />
-              BEYOND ORDINARY{' '}
-              <span className="italic font-normal text-[#FFD500]">DETAILING.</span>
-            </h2>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
+            <div className="max-w-3xl">
+              <p className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ED101B] mb-4">
+                COMPLETE STUDIO PORTFOLIO
+              </p>
+              <h2 className="font-garamond text-3xl sm:text-5xl lg:text-6xl font-semibold text-white uppercase leading-[1.06]">
+                COMPLETE AUTOMOTIVE CARE.
+                <br />
+                BEYOND ORDINARY{' '}
+                <span className="italic font-normal text-[#FFD500]">DETAILING.</span>
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => onNavigate('all-services')}
+                className="inline-flex items-center gap-2 px-5 py-3 border border-[#FFD500]/60 text-[#FFD500] text-[11px] font-semibold tracking-[0.18em] uppercase hover:bg-[#FFD500] hover:text-[#030303] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>NUMBERED SERVICES PAGE (01–12)</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('denting-painting')}
+                className="inline-flex items-center gap-2 px-5 py-3 border border-[#242424] text-[#C8CDD3] text-[11px] font-medium tracking-[0.18em] uppercase hover:border-[#ED101B] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>DENTING &amp; PAINTING</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#ED101B]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('home-service')}
+                className="inline-flex items-center gap-2 px-5 py-3 border border-[#242424] text-[#C8CDD3] text-[11px] font-medium tracking-[0.18em] uppercase hover:border-[#FFD500] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>HOME SERVICE</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#FFD500]" />
+              </button>
+            </div>
           </div>
 
           {/* Services 01 – 09 */}

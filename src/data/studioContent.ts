@@ -12,6 +12,8 @@ export const STUDIO_INFO = {
   phoneDisplay: '8284097631',
   phoneHref: 'tel:+918284097631',
   whatsappNumber: '918284097631',
+  bookingEmail: 'deepghgagat@gmail.com',
+  emailHref: 'mailto:deepghgagat@gmail.com',
   instagramHandle: '@deep_rubbing_pb19',
   instagramUrl: 'https://www.instagram.com/deep_rubbing_pb19/',
   addressLine1: 'Near Trident Factory,',
@@ -502,6 +504,196 @@ export const REELS_SHOWCASE: ReelShowcaseItem[] = [
   },
 ];
 
+export interface DentingPaintingStage {
+  number: string;
+  title: string;
+  description: string;
+  details: string[];
+}
+
+export const DENTING_PAINTING_DATA = {
+  title: 'DENTING & PAINTING',
+  subtitle: 'PRECISION BODYWORK & STUDIO PAINT RESTORATION — BARNALA',
+  headline: 'RESTORE FACTORY LINES. RECLAIM SHOWROOM DEPTH.',
+  intro:
+    'From minor parking dents and bumper scuffs to complete panel restoration and fresh clear-coat refinishing, Deep Rubbing PB19 combines precision bodywork alignment with clean-bay automotive painting and post-paint machine buffing.',
+  stages: [
+    {
+      number: '01',
+      title: 'PANEL DENT REMOVAL & ALIGNMENT',
+      description:
+        'Careful straightening of dented sheet metal, body-line creases, and misaligned doors, fenders, and bonnets.',
+      details: [
+        'Crease & Impact Dent Straightening',
+        'Door, Hood & Fender Gap Alignment',
+        'Metal Contour Restoration',
+      ],
+    },
+    {
+      number: '02',
+      title: 'BUMPER & BODYWORK RESTORATION',
+      description:
+        'Repairing cracked, scuffed, or displaced front and rear bumpers along with exterior trim brackets.',
+      details: [
+        'Bumper Crack & Scuff Repair',
+        'Bracket & Clip Re-fitting',
+        'Trim & Molding Refinishing',
+      ],
+    },
+    {
+      number: '03',
+      title: 'SURFACE PREPARATION & PRIMER SEALING',
+      description:
+        'Multi-stage sanding, precision putty leveling, and corrosion-resistant primer coats for a glass-smooth foundation.',
+      details: [
+        'Multi-Grit Feather Sanding',
+        'Precision Surface Leveling',
+        'Anti-Corrosion Primer Application',
+      ],
+    },
+    {
+      number: '04',
+      title: 'COLOR-MATCHED AUTOMOTIVE PAINTING',
+      description:
+        'Controlled-environment basecoat spraying tuned to match your vehicle’s original shade and metallic flake.',
+      details: [
+        'Factory Shade Color Matching',
+        'Uniform Metallic & Pearl Laydown',
+        'Dust-Controlled Spray Environment',
+      ],
+    },
+    {
+      number: '05',
+      title: 'HIGH-GLOSS CLEAR COAT CURING',
+      description:
+        'Rich UV-protective clear coat layering engineered for lasting gloss retention and weather resistance.',
+      details: [
+        'Deep Optical Clear Coat Layering',
+        'UV & Weather Shielding',
+        'Controlled Curing Process',
+      ],
+    },
+    {
+      number: '06',
+      title: 'POST-PAINT RUBBING & GLOSS FINISHING',
+      description:
+        'Signature Deep Rubbing PB19 final wet-sanding, rotary compounding, and mirror polishing so repaired panels blend seamlessly.',
+      details: [
+        'Orange-Peel Leveling & Wet Sanding',
+        'Multi-Stage Machine Polishing',
+        'Seamless Panel Blend Inspection',
+      ],
+    },
+  ] as DentingPaintingStage[],
+};
+
+export interface HomeServicePackage {
+  number: string;
+  title: string;
+  description: string;
+  highlights: string[];
+  bookingValue: string;
+}
+
+export const HOME_SERVICE_DATA = {
+  title: 'HOME SERVICE',
+  subtitle: 'DOORSTEP CAR DETAILING & STUDIO PICKUP — BARNALA',
+  headline: 'STUDIO-GRADE CARE AT YOUR DOORSTEP.',
+  intro:
+    'Short on time? Deep Rubbing PB19 brings trained detailing technicians, imported care formulations, and specialized cleaning equipment directly to your home or workplace in Barnala — plus dedicated pickup and drop-off for intensive studio treatments.',
+  packages: [
+    {
+      number: '01',
+      title: 'DOORSTEP PREMIUM FOAM WASH',
+      description:
+        'Safe snow-foam pre-wash, gentle two-bucket exterior wash, alloy cleaning, and spotless microfiber drying right in your driveway.',
+      highlights: [
+        'pH-Balanced Snow Foam Wash',
+        'Wheel, Tire & Fender Cleaning',
+        'Streak-Free Glass & Trim Finish',
+      ],
+      bookingValue: 'Foam Wash',
+    },
+    {
+      number: '02',
+      title: 'HOME STEAM WASH & SANITIZATION',
+      description:
+        'Controlled low-moisture steam cleaning for exterior crevices, door jambs, and interior touchpoints without messy runoff.',
+      highlights: [
+        'High-Temp Exterior Steam Wash',
+        'AC Vent & Cabin Sanitization',
+        'Emblem & Panel Gap Detailing',
+      ],
+      bookingValue: 'Steam Wash',
+    },
+    {
+      number: '03',
+      title: 'ON-SITE INTERIOR DRY CLEANING',
+      description:
+        'Thorough upholstery, seat, and carpet dry cleaning performed cleanly at your home to refresh everyday family and luxury vehicles.',
+      highlights: [
+        'Seat Fabric & Leather Care',
+        'Carpet & Floor Mat Extraction',
+        'Headliner & Roof Spot Cleaning',
+      ],
+      bookingValue: 'Dry Cleaning',
+    },
+    {
+      number: '04',
+      title: 'DOORSTEP INTERIOR DEEP CLEANING',
+      description:
+        'Complete cabin restoration covering dashboards, center consoles, stitching, door cards, and boot spaces at your location.',
+      highlights: [
+        'Complete Dashboard & Console Care',
+        'Deep Seat & Carpet Cleaning',
+        'Odor-Free Matte Factory Finish',
+      ],
+      bookingValue: 'Deep Cleaning',
+    },
+    {
+      number: '05',
+      title: 'HOME GLOSS & RUBBING TOUCH-UPS',
+      description:
+        'Light machine polishing, scuff removal, and protective wax or sealant top-ups for vehicles kept in residential garages.',
+      highlights: [
+        'Targeted Scuff & Swirl Touch-Up',
+        'Gloss Booster Application',
+        'Chrome & Exterior Trim Dressing',
+      ],
+      bookingValue: 'Rubbing',
+    },
+    {
+      number: '06',
+      title: 'STUDIO PICKUP & DROP-OFF',
+      description:
+        'For full PPF, Ceramic Coating, Graphene Coating, Underbody Coating, or Denting & Painting, we arrange convenient pickup from your home and return after studio completion.',
+      highlights: [
+        'Doorstep Pickup in Barnala',
+        'Protected Studio Bay Execution',
+        'Safe Return After Final Inspection',
+      ],
+      bookingValue: 'Home Service',
+    },
+  ] as HomeServicePackage[],
+  steps: [
+    {
+      step: '01',
+      title: 'SHARE LOCATION & SERVICE',
+      text: 'Send your Barnala address, car model, and chosen treatment via WhatsApp or call 8284097631.',
+    },
+    {
+      step: '02',
+      title: 'SCHEDULE TIME SLOT',
+      text: 'Pick a morning or afternoon slot that fits your routine at home or office.',
+    },
+    {
+      step: '03',
+      title: 'DOORSTEP CARE OR STUDIO PICKUP',
+      text: 'Our detailing specialist completes the work on-site or safely takes your car to our Raikot Road bay.',
+    },
+  ],
+};
+
 export const BOOKING_SERVICE_OPTIONS = [
   'PPF',
   'Ceramic Coating',
@@ -512,5 +704,7 @@ export const BOOKING_SERVICE_OPTIONS = [
   'Dry Cleaning',
   'Deep Cleaning',
   'Underbody Coating',
+  'Denting & Painting',
+  'Home Service',
   'Complete Car Detailing',
 ] as const;
