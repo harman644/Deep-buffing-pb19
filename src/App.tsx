@@ -14,6 +14,7 @@ import { Footer } from './components/Footer';
 import { AllServicesPage } from './components/AllServicesPage';
 import { DentingPaintingPage } from './components/DentingPaintingPage';
 import { HomeServicePage } from './components/HomeServicePage';
+import { QuickServicesIndex } from './components/QuickServicesIndex';
 
 function getPageFromHash(): PageView {
   const hash = window.location.hash;
@@ -113,6 +114,10 @@ export default function App() {
         {currentPage === 'home' && (
           <>
             <HeroSection onNavigate={handleNavigate} />
+            <QuickServicesIndex
+              onSelectService={handleSelectService}
+              onNavigate={handleNavigate}
+            />
             <AboutAndSignature onSelectService={handleSelectService} />
             <ServicesSection
               onSelectService={handleSelectService}
